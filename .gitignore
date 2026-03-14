@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+
+# Virtual environments
+.venv/
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# macOS
+.DS_Store
+
+# IDE
+.idea/
+*.swp
+*~
+
+# CI simulation artifacts (module-07)
+src/ci_break_*.py
+tests/test_ci_break.py
+
+# Generated images (regenerated via scripts/)
+docs/devops-notes/risk-boxplot.png

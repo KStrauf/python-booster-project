@@ -157,7 +157,7 @@ def _parse_iso8601(value: str) -> Optional[datetime]:
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
 
-    # Normalize to UTC for consistent comparisons
+    # Normalize to UTC for consistent comparisonski
     return dt.astimezone(timezone.utc)
 
 

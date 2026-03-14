@@ -18,10 +18,8 @@ class ThresholdDecision:
     critical_count: int
 
 def _within_window(ts: datetime, window_start: datetime, window_end: datetime) -> bool:
-    # LEGACY BUG (intentional for Module 6):
-    # Boundary is treated as *exclusive* at window_start.
-    # If ts == window_start, it's incorrectly excluded.
-    return (ts > window_start) and (ts <= window_end)
+    """Check if timestamp falls within [window_start, window_end]."""
+    return (ts >= window_start) and (ts <= window_end)
 
 def evaluate(entries: List[Dict[str, Any]], cfg: Dict[str, Any]) -> List[ThresholdDecision]:
     """Evaluate thresholds on parsed entries.

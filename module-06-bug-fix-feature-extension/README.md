@@ -50,7 +50,20 @@ config/
 docs/
   runbook.md
   ai-prompt-log.md
-  legacy-notes/
 ```
+
+## Traceability: Module 5 Findings → Module 6 Fixes
+
+| Finding (Module 5) | Action (Module 6) |
+|--------------------|--------------------|
+| Boundary bug in threshold window | Fixed `_within_window()`: `>` → `>=` (inclusive) |
+| No FileNotFoundError handling | Added `FileNotFoundError`/`PermissionError` handling in `read_log_file()` |
+| No config validation | Added `_validate_config()` in `processor.py` |
+| No YAML error handling | Added `yaml.YAMLError` catch in `load_config()` |
+| Broad `except Exception` | Replaced with `HTTPError`/`URLError`/`OSError` in `alert_adapter.py` |
+| No persistence layer | Added `log_store.py` with SQLite3 |
+| No logs directory creation | Added `os.makedirs()` in `_configure_logging()` |
+| Alert success logged at WARNING | Changed to INFO level |
+| No DB layer | Added `database` section to `config.yml` |
 
 > NOTE: This is a **teaching repo**. Some behavior is intentionally imperfect to support debugging, test-first repairs, and safe feature extension.

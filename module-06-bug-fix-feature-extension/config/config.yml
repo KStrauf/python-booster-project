@@ -27,3 +27,8 @@ alerting:
 logging:
   service_log_path: logs/service.log
   level: INFO
+
+database:
+  # SQLite persistence for parsed log entries
+  enabled: true
+  path: logs/log_monitor.db

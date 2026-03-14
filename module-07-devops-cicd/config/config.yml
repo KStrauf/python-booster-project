@@ -12,7 +12,9 @@ alerting:
   provider: print
   fail_open: true
   timeout_seconds: 2
-  webhook_url: "https://example.invalid/webhook?token=DEMO_TOKEN"
+  # Set LOG_MONITOR_WEBHOOK_URL env var for production use.
+  # Do NOT hardcode tokens in config files committed to version control.
+  webhook_url: ""
 
 logging:
   level: INFO

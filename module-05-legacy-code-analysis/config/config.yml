@@ -67,7 +67,7 @@ alerting:
 
   # Where alerts would be sent (webhook URL, email address, etc.)
   # In training, this can be a placeholder. Do not hardcode real credentials.
-  destination: "https://example.com/webhook"
+  destination: "https://example.invalid/webhook"
 
   # If true, alert failures should not crash processing. Failures are logged and processing continues.
   fail_open: true

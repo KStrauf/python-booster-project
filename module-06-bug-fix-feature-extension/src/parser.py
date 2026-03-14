@@ -74,12 +74,22 @@ def read_log_file(path: str) -> Tuple[List[Dict[str, Any]], int]:
     entries: List[Dict[str, Any]] = []
     malformed = 0
 
-    with open(path, "r", encoding="utf-8") as f:
-        for line in f:
-            parsed = parse_log_line(line)
-            if parsed is None:
-                malformed += 1
-                continue
-            entries.append(parsed)
+    try:
+        with open(path, "r", encoding="utf-8") as f:
+            for line_num, line in enumerate(f, start=1):
+                parsed = parse_log_line(line)
+                if parsed is None:
+                    malformed += 1
+                    logger.debug("Malformed entry at line %d", line_num)
+                    continue
+                entries.append(parsed)
+    except FileNotFoundError:
+        logger.error("Log file not found: %s", path)
+        return [], 0
+    except PermissionError:
+        logger.error("Permission denied reading log file: %s", path)
+        return [], 0
 
+    logger.info("read_log_file: path=%s total_lines=%d valid=%d malformed=%d",
+                path, len(entries) + malformed, len(entries), malformed)
     return entries, malformed

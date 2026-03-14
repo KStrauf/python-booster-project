@@ -32,11 +32,21 @@ class LogEntry:
 
 
 def parse_iso8601(ts_str: str) -> datetime:
-    """Parse an ISO-8601 timestamp ending in 'Z' into an aware datetime (UTC)."""
-    if not isinstance(ts_str, str) or not ts_str.endswith("Z"):
-        raise ValueError("Timestamp must be ISO-8601 and end with 'Z'")
-    # Example: 2026-02-16T09:00:00Z
-    dt = datetime.fromisoformat(ts_str.replace("Z", "+00:00"))
+    """Parse an ISO-8601 timestamp into an aware datetime (UTC).
+
+    Accepts:
+      - Trailing Z:      2026-02-16T09:00:00Z
+      - Offset:          2026-02-16T09:00:00+00:00
+      - Naive (no tz):   2026-02-16T09:00:00  (assumed UTC)
+    """
+    if not isinstance(ts_str, str) or not ts_str.strip():
+        raise ValueError("Timestamp must be a non-empty string")
+    s = ts_str.strip()
+    if s.endswith("Z"):
+        s = s[:-1] + "+00:00"
+    dt = datetime.fromisoformat(s)
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
     return dt.astimezone(timezone.utc)
 
 

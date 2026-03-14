@@ -29,6 +29,10 @@ class AlertAdapter:
         self.fail_open = fail_open
 
     def send_alert(self, payload: Dict[str, Any]) -> AlertResult:
+        if not self.webhook_url:
+            logger.warning("No webhook URL configured, skipping alert")
+            return AlertResult(False, "no_webhook_url")
+
         body = json.dumps(payload).encode("utf-8")
         req = urllib.request.Request(
             self.webhook_url,
@@ -43,8 +47,20 @@ class AlertAdapter:
                 if 200 <= status < 300:
                     return AlertResult(True, f"webhook_ok status={status}")
                 return AlertResult(False, f"webhook_non_2xx status={status}")
-        except Exception as e:
-            msg = f"webhook_error: {e}"
+        except urllib.error.HTTPError as e:
+            msg = f"webhook_http_error: status={e.code} reason={e.reason}"
+            if self.fail_open:
+                logger.error(msg)
+                return AlertResult(False, msg)
+            raise
+        except urllib.error.URLError as e:
+            msg = f"webhook_url_error: {e.reason}"
+            if self.fail_open:
+                logger.error(msg)
+                return AlertResult(False, msg)
+            raise
+        except OSError as e:
+            msg = f"webhook_os_error: {e}"
             if self.fail_open:
                 logger.error(msg)
                 return AlertResult(False, msg)
